@@ -37,6 +37,7 @@
 - [09. Moliyalashtirish Rejasi](./docs/09_moliyalashtirish.md)
 - [10. Crowdfunding Strategiyasi](./docs/10_crowdfunding.md)
 - [11. Rotary Global Club — Batafsil Ma'lumot](./docs/11_rotary_global_club.md)
+- [12. Miroda — Professional Biznes Jarayoni](./docs/12_miroda_biznes_protsess.md)
 
 ---
 
