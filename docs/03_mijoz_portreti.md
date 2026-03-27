@@ -104,6 +104,50 @@ Nexus Bank startup ekotizimdagi ishtiroki uchun platforma izlamoqda. APEX Club u
 
 ---
 
+---
+
+## PERSONA 4 — ROTARY / ROTARACT A'ZOSI (Ko'prik)
+
+### "Miroda" — Ijtimoiy Innovator va Rotary Ko'prigi
+
+```
+Yosh:         25 – 35
+Joylashuv:    Toshkent, O'zbekiston
+Soha:         Biznes / Ta'lim / Ijtimoiy loyihalar
+Rotary turi:  Rotaract Club a'zosi (18–30 yosh)
+Kapital:      Grant ($1,000–$50,000) + Rotary network
+```
+
+**Kim u?**
+Miroda Rotaract Club orqali ijtimoiy loyihalar amalga oshiradi va xalqaro Rotary tarmog'iga ulangan. U APEX Club bilan hamkorlikda ijtimoiy startaplarni angel investorlar oldiga olib chiqadi. U investor ham emas, taqdimotchi ham emas — u **ekotizim ko'prigi**.
+
+**Maqsadlari:**
+- Ijtimoiy startaplarni angel investitsiya bilan bog'lash
+- Rotary Foundation grant mablag'larini loyihalarga jalb qilish
+- APEX + Rotary birgalikda "Ijtimoiy Startap" platformasini qurish
+- Xalqaro professional tarmoqqa kirish
+
+**APEX Club unga nima beradi:**
+- Ijtimoiy loyihalar uchun angel investorlar auditoriyasi
+- Professional pitch tayyorlash va casting imkoniyati
+- Korporativ sheriklar bilan CSR hamkorligi
+- LinkedIn va media orqali xalqaro ko'rinish
+
+**Miroda APEX Clubga nima beradi:**
+- Rotary Foundation grant mablag'lari (qo'shimcha kapital kanal)
+- 200+ mamlakatdagi Rotary xalqaro tarmog'i
+- Yosh professional auditoriya (Rotaract 18–30 yosh)
+- CSR va ijtimoiy loyihalar orqali korporativ sponsorlar
+
+**Harakatlantiruvchi omillar:**
+- Ijtimoiy ta'sir qoldirish istagi
+- Xalqaro miqyosda tanilish
+- Rotary va APEX orqali ikki tomonlama network
+
+> **Batafsil:** [Miroda — Professional Biznes Jarayoni](./12_miroda_biznes_protsess.md)
+
+---
+
 ## Umumiy Auditoriya Xaritasi
 
 ```
@@ -112,9 +156,13 @@ Nexus Bank startup ekotizimdagi ishtiroki uchun platforma izlamoqda. APEX Club u
             AKTIV INVESTOR (Persona 2)
                          |
     KORPORATIV SHERIK ——— APEX CLUB ——— TAQDIMOTCHI
-       (Persona 3)                      (Persona 1)
-                         |
-                   MEDIA / JAMIYAT
+       (Persona 3)          |            (Persona 1)
+                            |
+                    ROTARY KO'PRIGI
+                       (Miroda)
+                            |
+               ROTARY NETWORK + GRANT
+                   (200+ mamlakat)
 ```
 
 ---

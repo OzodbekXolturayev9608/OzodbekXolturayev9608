@@ -60,6 +60,20 @@ Yil 1:  12 trening × 30 kishi × $50 = $18,000
 
 ---
 
+### 6. Rotary Foundation Grantlari (Miroda orqali)
+```
+District Grant (mahalliy loyihalar):   $1,000 – $5,000
+Global Grant (xalqaro hamkorlik):      $30,000 – $200,000
+(Miroda Rotary koordinatori sifatida ariza topshiradi)
+
+Maqsad:
+  Yil 1:  1 District Grant   = $3,000
+  Yil 2:  1 Global Grant     = $50,000
+  Yil 3:  2 Global Grant     = $120,000
+```
+
+---
+
 ## Daromad Xulosa Jadvali
 
 | Manba | Yil 1 | Yil 2 | Yil 3 |
@@ -69,7 +83,8 @@ Yil 1:  12 trening × 30 kishi × $50 = $18,000
 | Taqdimotchi to'lovi | $14,400 | $24,000 | $36,000 |
 | Deal komissiyasi | $15,000 | $56,250 | $150,000 |
 | Treninglar | $18,000 | $25,000 | $40,000 |
-| **JAMI** | **$177,400** | **$385,250** | **$726,000** |
+| **Rotary Grantlari (Miroda)** | **$3,000** | **$50,000** | **$120,000** |
+| **JAMI** | **$180,400** | **$435,250** | **$846,000** |
 
 ---
 

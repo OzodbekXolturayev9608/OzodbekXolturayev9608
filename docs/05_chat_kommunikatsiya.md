@@ -32,6 +32,16 @@ APEX Club uchta asosiy kommunikatsiya qatlamiga ega:
   - Eksklyuziv takliflar va imkoniyatlar
 - **Moderatsiya:** BD Manager + bot
 
+### Kanal 2b: Rotary × APEX Bridge Chat (Miroda boshqaradi)
+- **Tur:** Yopiq guruh
+- **Ishtirokchilar:** Rotary/Rotaract a'zolari + APEX investorlari
+- **Kontent:**
+  - Ijtimoiy startap pitch imkoniyatlari
+  - Rotary Foundation grant yangiliklari
+  - Xalqaro hamkorlik takliflari
+  - CSR loyiha e'lonlari
+- **Moderatsiya:** Miroda (Rotary Koordinatori)
+
 ### Kanal 3: Deal Rooms (Vaqtinchalik Guruhlar)
 - **Tur:** Har bir deal uchun alohida guruh
 - **Ishtirokchilar:** Investor + Biznes egasi + APEX moderator
@@ -58,6 +68,14 @@ APEX Club uchta asosiy kommunikatsiya qatlamiga ega:
 /upcoming      — Kelgusi tadbir va biznes profillari
 /portfolio     — Investitsiyalarim ro'yxati
 /contact       — Moderator bilan bog'lanish
+```
+
+### Miroda (Rotary Koordinatori) uchun:
+```
+/rotary_grant  — Rotary Foundation grant imkoniyatlari
+/social_pitch  — Ijtimoiy startapni ro'yxatga olish
+/rotary_net    — Rotary xalqaro sheriklar bazasi
+/grant_status  — Grant ariza holati
 ```
 
 ---

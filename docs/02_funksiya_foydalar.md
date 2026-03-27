@@ -80,6 +80,20 @@
 
 ---
 
+---
+
+## KATEGORIYA 7 — ROTARY INTEGRATSIYASI (Miroda orqali)
+
+| # | Foyda | Angel Investor uchun | Biznes Egasi / CEO uchun |
+|---|---|---|---|
+| 7.1 | Rotary Grant kanali | Ijtimoiy loyihalarga grant qo'shimcha kapital sifatida | Grant + Angel investitsiya kombinatsiyasi — kuchli moliya paketi |
+| 7.2 | Xalqaro network | 200+ mamlakatdagi Rotary a'zolari — global deal flow | Xalqaro bozorga chiqish uchun Rotary ko'prigi |
+| 7.3 | CSR imkoniyati | Rotary loyihalarini qo'llab-quvvatlash orqali reputatsiya | Ijtimoiy maqsadli biznes sifatida premium pozitsionlash |
+| 7.4 | Yosh auditoriya | Rotaract (18–30 yosh) — keyingi avlod investorlari | Rotaract tarmoqi orqali yangi mijozlar va sheriklar |
+| 7.5 | Institutsional ishonch | Rotary International — 120 yillik reputatsiya | "Rotary tasdiqlagan" — investorlar uchun qo'shimcha signal |
+
+---
+
 ## UMUMIY QIYOSIY JADVAL
 
 | Mezon | Bank Krediti | VC / Fond | Startap Kompetitsiya | **APEX Club** |

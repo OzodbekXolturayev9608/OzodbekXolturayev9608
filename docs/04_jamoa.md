@@ -64,6 +64,21 @@
 
 ---
 
+### 6. Rotary Hamkorlik Koordinatori (Miroda)
+**Vazifalar:**
+- Rotary / Rotaract tarmog'i bilan aloqani boshqarish
+- Rotary Foundation grant arizalarini tayyorlash va kuzatish
+- Ijtimoiy startaplarni APEX casting jarayoniga yo'naltirish
+- District 9400 va xalqaro Rotary klublari bilan muloqot
+
+**Talab:**
+- Rotaract yoki Rotary a'zosi
+- Ijtimoiy loyiha tajribasi
+- Ingliz tili B2+ darajasi (xalqaro muloqot uchun)
+- Loyiha boshqaruvi ko'nikmasi
+
+---
+
 ## Sherik Tashkilotlar
 
 ### Uzcore Ofisi — Casting Maydoni
@@ -122,6 +137,7 @@ Ish vaqti:  Dush-Juma, 09:00-18:00
 | **Media agentliklari** | PR va kontent |
 | **Ovoz va nur kompaniyalar** | Tadbir texnik ta'minot |
 | **Banklar / Fintech** | To'lov tizimi, crowdfunding infratuzilma |
+| **Rotary / Rotaract (Miroda)** | Grant mablag'lari, xalqaro network, ijtimoiy startaplar |
 
 ---
 
@@ -130,14 +146,14 @@ Ish vaqti:  Dush-Juma, 09:00-18:00
 ```
             CEO (Ijrochi Direktor)
                      |
-    _________________|_________________
-    |           |           |          |
-   COO         CMO         BD        Moliya
-    |
-    |___________________________
-    |           |              |
-Call Center  Casting       Tadbir
-(Sarbon)   (Uzcore)     Organizatsiya
+    _________________|__________________________
+    |           |           |          |        |
+   COO         CMO         BD        Moliya  Rotary
+    |                                         Koord.
+    |___________________________             (Miroda)
+    |           |              |                |
+Call Center  Casting       Tadbir         Rotary/Grant
+(Sarbon)   (Uzcore)     Organizatsiya     Network
 ```
 
 ---
