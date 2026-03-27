@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Adizes — Hayotiylik Bosqichlari</title>
+  <style>
+    :root {
+      --bg: #0f1117;
+      --surface: #1a1d2e;
+      --card: #20253a;
+      --border: #2e3450;
+      --accent: #6c63ff;
+      --accent2: #ff6584;
+      --green: #43e97b;
+      --orange: #fa8231;
+      --red: #e84393;
+      --text: #e8eaf6;
+      --muted: #8892b0;
+      --gold: #ffd700;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+      padding: 2rem 1rem 4rem;
+    }
+
+    /* ─── HEADER ─── */
+    .header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+    .header .badge {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 0.35rem 1rem;
+      border-radius: 50px;
+      margin-bottom: 1rem;
+    }
+    .header h1 {
+      font-size: clamp(1.8rem, 5vw, 3rem);
+      font-weight: 800;
+      background: linear-gradient(135deg, #a78bfa, #6c63ff, #43e97b);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1.2;
+      margin-bottom: 0.75rem;
+    }
+    .header p {
+      color: var(--muted);
+      font-size: 1rem;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* ─── CURVE SECTION ─── */
+    .curve-wrap {
+      max-width: 960px;
+      margin: 0 auto 3rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2rem 1.5rem 1rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .curve-wrap::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 200px; height: 200px;
+      background: radial-gradient(circle, rgba(108,99,255,.15), transparent 70%);
+      border-radius: 50%;
+    }
+    .curve-title {
+      text-align: center;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+    }
+
+    svg.lifecycle-curve {
+      display: block;
+      width: 100%;
+      height: auto;
+      overflow: visible;
+    }
+
+    /* ─── STAGES GRID ─── */
+    .stages-grid {
+      max-width: 960px;
+      margin: 0 auto 3rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+
+    .stage-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.25rem 1.25rem 1.1rem;
+      position: relative;
+      overflow: hidden;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .stage-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(0,0,0,.4);
+    }
+    .stage-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 4px; height: 100%;
+      background: var(--card-color, var(--accent));
+      border-radius: 4px 0 0 4px;
+    }
+    .stage-card .num {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--card-color, var(--accent));
+      margin-bottom: 0.4rem;
+    }
+    .stage-card .name-uz {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 0.15rem;
+    }
+    .stage-card .name-en {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-bottom: 0.75rem;
+      font-style: italic;
+    }
+    .stage-card .icon {
+      font-size: 1.8rem;
+      position: absolute;
+      top: 1rem; right: 1rem;
+      opacity: .7;
+    }
+    .stage-card .desc {
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.6;
+      margin-bottom: 0.75rem;
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+    .tag {
+      font-size: 0.68rem;
+      font-weight: 600;
+      padding: 0.2rem 0.55rem;
+      border-radius: 50px;
+      background: rgba(255,255,255,.07);
+      color: var(--card-color, var(--accent));
+      border: 1px solid rgba(255,255,255,.1);
+    }
+
+    /* ─── TABLE ─── */
+    .table-wrap {
+      max-width: 960px;
+      margin: 0 auto 3rem;
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+    }
+    .table-title {
+      padding: 1.25rem 1.5rem 0.75rem;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+      border-bottom: 1px solid var(--border);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+    }
+    th {
+      background: rgba(108,99,255,.12);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.72rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 0.75rem 1rem;
+      text-align: left;
+    }
+    td {
+      padding: 0.7rem 1rem;
+      color: var(--muted);
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: rgba(255,255,255,.03); }
+    td.stage-name { color: var(--text); font-weight: 600; }
+    td.dot {
+      text-align: center;
+      font-size: 1rem;
+    }
+    .phase-badge {
+      display: inline-block;
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 0.15rem 0.5rem;
+      border-radius: 50px;
+    }
+    .phase-grow { background: rgba(67,233,123,.15); color: var(--green); }
+    .phase-prime { background: rgba(255,215,0,.15); color: var(--gold); }
+    .phase-age  { background: rgba(232,67,147,.15); color: var(--red); }
+
+    /* ─── FOOTER ─── */
+    .footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.78rem;
+      margin-top: 1rem;
+    }
+    .footer a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="badge">Ichak Adizes metodologiyasi</div>
+  <h1>Tashkilot Hayotiylik Bosqichlari</h1>
+  <p>Har qanday kompaniya — tug'ilish, o'sish, gullash va qarilik siklini bosib o'tadi.<br>
+     Muvaffaqiyat — to'g'ri bosqichda to'g'ri boshqaruv amallarini qo'llashdir.</p>
+</div>
+
+<!-- LIFECYCLE CURVE (SVG) -->
+<div class="curve-wrap">
+  <div class="curve-title">Hayot egri chizig'i — o'sish va qarilik bosqichlari</div>
+
+  <svg class="lifecycle-curve" viewBox="0 0 900 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="growGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#43e97b"/>
+        <stop offset="50%" stop-color="#ffd700"/>
+        <stop offset="100%" stop-color="#e84393"/>
+      </linearGradient>
+      <filter id="glow">
+        <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+        <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+    </defs>
+
+    <!-- Grid lines -->
+    <line x1="0" y1="270" x2="900" y2="270" stroke="#2e3450" stroke-width="1"/>
+    <line x1="0" y1="190" x2="900" y2="190" stroke="#2e3450" stroke-width="0.5" stroke-dasharray="4,6"/>
+    <line x1="0" y1="110" x2="900" y2="110" stroke="#2e3450" stroke-width="0.5" stroke-dasharray="4,6"/>
+
+    <!-- Y labels -->
+    <text x="8" y="272" fill="#8892b0" font-size="10" font-family="sans-serif">Past</text>
+    <text x="8" y="114" fill="#8892b0" font-size="10" font-family="sans-serif">Yuqori</text>
+
+    <!-- GROWTH CURVE -->
+    <!-- Points approx:
+      Courtship  x=60   y=260
+      Infancy    x=130  y=225
+      GoGo       x=230  y=150
+      Adolescence x=320 y=120
+      Prime      x=430  y=80
+      Stability  x=540  y=110
+      Aristocracy x=640 y=155
+      EarlyBuro   x=720 y=210
+      Bureaucracy x=810 y=250
+      Death      x=870  y=270
+    -->
+    <path d="M60,260 C90,245 110,235 130,225 C160,210 200,170 230,150
+             C265,128 295,115 320,120
+             C360,127 400,85 430,80
+             C470,76 510,100 540,110
+             C580,125 615,145 640,155
+             C670,168 700,195 720,210
+             C750,228 785,245 810,250
+             C840,255 858,264 870,270"
+          stroke="url(#growGrad)"
+          stroke-width="3.5"
+          fill="none"
+          filter="url(#glow)"/>
+
+    <!-- Filled area under curve -->
+    <path d="M60,260 C90,245 110,235 130,225 C160,210 200,170 230,150
+             C265,128 295,115 320,120
+             C360,127 400,85 430,80
+             C470,76 510,100 540,110
+             C580,125 615,145 640,155
+             C670,168 700,195 720,210
+             C750,228 785,245 810,250
+             C840,255 858,264 870,270 L870,280 L60,280 Z"
+          fill="url(#growGrad)" opacity="0.06"/>
+
+    <!-- Stage dots + labels -->
+    <!-- 1 Courtship -->
+    <circle cx="60" cy="260" r="5" fill="#9b59b6" filter="url(#glow)"/>
+    <text x="52" y="254" fill="#9b59b6" font-size="9" font-family="sans-serif" text-anchor="middle">1</text>
+    <text x="52" y="288" fill="#8892b0" font-size="8.5" font-family="sans-serif" text-anchor="middle">Orziqish</text>
+
+    <!-- 2 Infancy -->
+    <circle cx="130" cy="225" r="5" fill="#43e97b" filter="url(#glow)"/>
+    <text x="130" y="219" fill="#43e97b" font-size="9" font-family="sans-serif" text-anchor="middle">2</text>
+    <text x="130" y="288" fill="#8892b0" font-size="8.5" font-family="sans-serif" text-anchor="middle">Go'daklik</text>
+
+    <!-- 3 Go-Go -->
+    <circle cx="230" cy="150" r="5" fill="#38f9d7" filter="url(#glow)"/>
+    <text x="230" y="144" fill="#38f9d7" font-size="9" font-family="sans-serif" text-anchor="middle">3</text>
+    <text x="230" y="288" fill="#8892b0" font-size="8.5" font-family="sans-serif" text-anchor="middle">Go-Go</text>
+
+    <!-- 4 Adolescence -->
+    <circle cx="320" cy="120" r="5" fill="#4fc3f7" filter="url(#glow)"/>
+    <text x="320" y="114" fill="#4fc3f7" font-size="9" font-family="sans-serif" text-anchor="middle">4</text>
+    <text x="320" y="288" fill="#8892b0" font-size="8.5" font-family="sans-serif" text-anchor="middle">O'smirlik</text>
+
+    <!-- 5 Prime — PEAK -->
+    <circle cx="430" cy="80" r="7" fill="#ffd700" filter="url(#glow)"/>
+    <text x="430" y="72" fill="#ffd700" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">★ 5</text>
+    <text x="430" y="288" fill="#ffd700" font-size="9" font-weight="bold" font-family="sans-serif" text-anchor="middle">GULLASH</text>
+    <!-- vertical dashed line -->
+    <line x1="430" y1="85" x2="430" y2="270" stroke="#ffd700" stroke-width="1" stroke-dasharray="4,5" opacity=".35"/>
+
+    <!-- 6 Stability -->
+    <circle cx="540" cy="110" r="5" fill="#fa8231" filter="url(#glow)"/>
+    <text x="540" y="104" fill="#fa8231" font-size="9" font-family="sans-serif" text-anchor="middle">6</text>
+    <text x="540" y="288" fill="#8892b0" font-size="8.5" font-family="sans-serif" text-anchor="middle">Barqarorlik</text>
+
+    <!-- 7 Aristocracy -->
+    <circle cx="640" cy="155" r="5" fill="#ff6584" filter="url(#glow)"/>
+    <text x="640" y="149" fill="#ff6584" font-size="9" font-family="sans-serif" text-anchor="middle">7</text>
+    <text x="640" y="288" fill="#8892b0" font-size="8.5" font-family="sans-serif" text-anchor="middle">Aristokratiya</text>
+
+    <!-- 8 Early Buro -->
+    <circle cx="720" cy="210" r="5" fill="#e84393" filter="url(#glow)"/>
+    <text x="720" y="204" fill="#e84393" font-size="9" font-family="sans-serif" text-anchor="middle">8</text>
+    <text x="720" y="288" fill="#8892b0" font-size="8.5" font-family="sans-serif" text-anchor="middle">Erta buro.</text>
+
+    <!-- 9 Bureaucracy -->
+    <circle cx="810" cy="250" r="5" fill="#c0392b" filter="url(#glow)"/>
+    <text x="810" y="244" fill="#c0392b" font-size="9" font-family="sans-serif" text-anchor="middle">9</text>
+    <text x="810" y="288" fill="#8892b0" font-size="8.5" font-family="sans-serif" text-anchor="middle">Byurokratiya</text>
+
+    <!-- 10 Death -->
+    <circle cx="870" cy="270" r="5" fill="#7f8c8d" filter="url(#glow)"/>
+    <text x="870" y="264" fill="#7f8c8d" font-size="9" font-family="sans-serif" text-anchor="middle">10</text>
+    <text x="870" y="288" fill="#8892b0" font-size="8.5" font-family="sans-serif" text-anchor="middle">O'lim</text>
+
+    <!-- Phase labels on top -->
+    <text x="230" y="22" fill="#43e97b" font-size="11" font-weight="bold" font-family="sans-serif" text-anchor="middle">← O'SISH BOSQICHLARI →</text>
+    <rect x="60" y="10" width="360" height="18" rx="9" fill="rgba(67,233,123,.1)" stroke="rgba(67,233,123,.3)" stroke-width="1"/>
+    <text x="240" y="23" fill="#43e97b" font-size="9.5" font-weight="bold" font-family="sans-serif" text-anchor="middle">O'SISH  BOSQICHLARI</text>
+
+    <rect x="440" y="10" width="420" height="18" rx="9" fill="rgba(232,67,147,.1)" stroke="rgba(232,67,147,.3)" stroke-width="1"/>
+    <text x="650" y="23" fill="#e84393" font-size="9.5" font-weight="bold" font-family="sans-serif" text-anchor="middle">QARILIK  BOSQICHLARI</text>
+  </svg>
+</div>
+
+<!-- STAGE CARDS -->
+<div class="stages-grid">
+
+  <!-- 1 -->
+  <div class="stage-card" style="--card-color:#9b59b6">
+    <div class="num">Bosqich 01</div>
+    <div class="name-uz">Orziqish</div>
+    <div class="name-en">Courtship</div>
+    <div class="icon">💡</div>
+    <div class="desc">
+      Tashkilot hali tug'ilmagan. Asoschida kuchli g'oya va ehtirosli orzu bor. Xavf olishga tayyor bo'lish asosiy test.
+    </div>
+    <div class="tags">
+      <span class="tag">G'oya</span>
+      <span class="tag">Xavf</span>
+      <span class="tag">Ehtiroslilik</span>
+    </div>
+  </div>
+
+  <!-- 2 -->
+  <div class="stage-card" style="--card-color:#43e97b">
+    <div class="num">Bosqich 02</div>
+    <div class="name-uz">Go'daklik</div>
+    <div class="name-en">Infancy</div>
+    <div class="icon">🌱</div>
+    <div class="desc">
+      Kompaniya yangi tug'ildi. Naqd pul doim yetishmaydi. Natija yo'q — harakat bor. Asoschiga to'liq mas'uliyat.
+    </div>
+    <div class="tags">
+      <span class="tag">Naqd pul</span>
+      <span class="tag">Harakatlilik</span>
+      <span class="tag">Xavf</span>
+    </div>
+  </div>
+
+  <!-- 3 -->
+  <div class="stage-card" style="--card-color:#38f9d7">
+    <div class="num">Bosqich 03</div>
+    <div class="name-uz">Go-Go</div>
+    <div class="name-en">Go-Go</div>
+    <div class="icon">🚀</div>
+    <div class="desc">
+      Jadal o'sish. Hamma imkoniyat yaxshi ko'rinadi. Asoschi hamma narsani o'zi qilmoqchi bo'ladi — bu asosiy xavf.
+    </div>
+    <div class="tags">
+      <span class="tag">Tez o'sish</span>
+      <span class="tag">Imkoniyat</span>
+      <span class="tag">Boshqaruv</span>
+    </div>
+  </div>
+
+  <!-- 4 -->
+  <div class="stage-card" style="--card-color:#4fc3f7">
+    <div class="num">Bosqich 04</div>
+    <div class="name-uz">O'smirlik</div>
+    <div class="name-en">Adolescence</div>
+    <div class="icon">⚡</div>
+    <div class="desc">
+      Vakolat berish va tizim yaratish vaqti. Asoschiga yangi menejerlar bilan to'qnashuv bo'ladi. Madaniyat sinovi.
+    </div>
+    <div class="tags">
+      <span class="tag">Vakolat</span>
+      <span class="tag">Nizolar</span>
+      <span class="tag">Tizim</span>
+    </div>
+  </div>
+
+  <!-- 5 PRIME -->
+  <div class="stage-card" style="--card-color:#ffd700; border-color: rgba(255,215,0,.3); box-shadow: 0 0 20px rgba(255,215,0,.1)">
+    <div class="num">Bosqich 05 ★</div>
+    <div class="name-uz">Gullash (Prime)</div>
+    <div class="name-en">Prime</div>
+    <div class="icon">🏆</div>
+    <div class="desc">
+      Maqsad — shu bosqichda qolish. Moslashuvchanlik va tartib muvozanati. Foyda, o'sish va qoniqish bir vaqtda.
+    </div>
+    <div class="tags">
+      <span class="tag">Muvozanat</span>
+      <span class="tag">Samaradorlik</span>
+      <span class="tag">O'sish</span>
+    </div>
+  </div>
+
+  <!-- 6 -->
+  <div class="stage-card" style="--card-color:#fa8231">
+    <div class="num">Bosqich 06</div>
+    <div class="name-uz">Barqarorlik</div>
+    <div class="name-en">Stability</div>
+    <div class="icon">⚖️</div>
+    <div class="desc">
+      Kompaniya qarilik yo'liga kirdi. Yangilikka intilish pasayadi. Xodimlar rahatlikni afzal ko'radi. Ehtiyot bo'l.
+    </div>
+    <div class="tags">
+      <span class="tag">Rahatlik</span>
+      <span class="tag">Pasayish</span>
+      <span class="tag">Konservatizm</span>
+    </div>
+  </div>
+
+  <!-- 7 -->
+  <div class="stage-card" style="--card-color:#ff6584">
+    <div class="num">Bosqich 07</div>
+    <div class="name-uz">Aristokratiya</div>
+    <div class="name-en">Aristocracy</div>
+    <div class="icon">👑</div>
+    <div class="desc">
+      Qanday ishlash — nima qilishdan muhimroq. Kiyinish qoidalari, binoslar, an'analar muhim. Innovatsiya yo'q.
+    </div>
+    <div class="tags">
+      <span class="tag">An'analar</span>
+      <span class="tag">Shakllilik</span>
+      <span class="tag">Innovatsiya yo'q</span>
+    </div>
+  </div>
+
+  <!-- 8 -->
+  <div class="stage-card" style="--card-color:#e84393">
+    <div class="num">Bosqich 08</div>
+    <div class="name-uz">Erta byurokratiya</div>
+    <div class="name-en">Early Bureaucracy</div>
+    <div class="icon">⚠️</div>
+    <div class="desc">
+      "Kim aybdor?" savolidan boshqasi yo'q. Siyosiy kurashlar, guruhlar. Mijoz unутилган, ichki muammolar birinchi.
+    </div>
+    <div class="tags">
+      <span class="tag">Ayblash</span>
+      <span class="tag">Siyosat</span>
+      <span class="tag">Guruhbozlik</span>
+    </div>
+  </div>
+
+  <!-- 9 -->
+  <div class="stage-card" style="--card-color:#c0392b">
+    <div class="num">Bosqich 09</div>
+    <div class="name-uz">Byurokratiya</div>
+    <div class="name-en">Bureaucracy</div>
+    <div class="icon">📋</div>
+    <div class="desc">
+      Qoidalar, tartiblar va protseduralar — hamma narsadan ustun. Mijozga xizmat yo'q. Natija emas, hujjat muhim.
+    </div>
+    <div class="tags">
+      <span class="tag">Qoidalar</span>
+      <span class="tag">Tartib</span>
+      <span class="tag">Samarasizlik</span>
+    </div>
+  </div>
+
+  <!-- 10 -->
+  <div class="stage-card" style="--card-color:#7f8c8d">
+    <div class="num">Bosqich 10</div>
+    <div class="name-uz">O'lim</div>
+    <div class="name-en">Death</div>
+    <div class="icon">💀</div>
+    <div class="desc">
+      Tashkilot mavjud bo'lishini to'xtatdi. Moliyaviy qo'llab-quvvatlash bo'lmasa yoki yangilanish kelmasa — oxir.
+    </div>
+    <div class="tags">
+      <span class="tag">Likvidatsiya</span>
+      <span class="tag">Tugash</span>
+    </div>
+  </div>
+
+</div>
+
+<!-- COMPARISON TABLE -->
+<div class="table-wrap">
+  <div class="table-title">Bosqichlar taqqoslash jadvali</div>
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Bosqich</th>
+        <th>Asosiy xususiyat</th>
+        <th>Menejer vazifasi</th>
+        <th>Asosiy xavf</th>
+        <th>Faza</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="dot">1</td>
+        <td class="stage-name">Orziqish</td>
+        <td>G'oya va orzu</td>
+        <td>Xavfni qabul qilish</td>
+        <td>Hech narsa qilmaslik</td>
+        <td><span class="phase-badge phase-grow">O'sish</span></td>
+      </tr>
+      <tr>
+        <td class="dot">2</td>
+        <td class="stage-name">Go'daklik</td>
+        <td>Naqd pul tanqisligi</td>
+        <td>Pul oqimini boshqarish</td>
+        <td>Pul tugashi</td>
+        <td><span class="phase-badge phase-grow">O'sish</span></td>
+      </tr>
+      <tr>
+        <td class="dot">3</td>
+        <td class="stage-name">Go-Go</td>
+        <td>Jadal o'sish</td>
+        <td>Ustuvorlik belgilash</td>
+        <td>Fokusni yo'qotish</td>
+        <td><span class="phase-badge phase-grow">O'sish</span></td>
+      </tr>
+      <tr>
+        <td class="dot">4</td>
+        <td class="stage-name">O'smirlik</td>
+        <td>Tizim va vakolat</td>
+        <td>HR va tizim yaratish</td>
+        <td>Asoschiga qaramlik</td>
+        <td><span class="phase-badge phase-grow">O'sish</span></td>
+      </tr>
+      <tr>
+        <td class="dot" style="color:#ffd700">⭐</td>
+        <td class="stage-name" style="color:#ffd700">Gullash</td>
+        <td>Muvozanat va natija</td>
+        <td>Darajani saqlab qolish</td>
+        <td>Komfort tuzog'i</td>
+        <td><span class="phase-badge phase-prime">Prime</span></td>
+      </tr>
+      <tr>
+        <td class="dot">6</td>
+        <td class="stage-name">Barqarorlik</td>
+        <td>Rahatlik izlash</td>
+        <td>Innovatsiyani rag'batlantirish</td>
+        <td>O'sishni to'xtatish</td>
+        <td><span class="phase-badge phase-age">Qarilik</span></td>
+      </tr>
+      <tr>
+        <td class="dot">7</td>
+        <td class="stage-name">Aristokratiya</td>
+        <td>Shaklga e'tibor</td>
+        <td>Yangilanishga majburlash</td>
+        <td>Bozordan uzilish</td>
+        <td><span class="phase-badge phase-age">Qarilik</span></td>
+      </tr>
+      <tr>
+        <td class="dot">8</td>
+        <td class="stage-name">Erta byurokratiya</td>
+        <td>Ayblash madaniyati</td>
+        <td>Siyosatni to'xtatish</td>
+        <td>Ichki urush</td>
+        <td><span class="phase-badge phase-age">Qarilik</span></td>
+      </tr>
+      <tr>
+        <td class="dot">9</td>
+        <td class="stage-name">Byurokratiya</td>
+        <td>Qoidalar ustunligi</td>
+        <td>Tashqi yordamni jalb qilish</td>
+        <td>Mijozni yo'qotish</td>
+        <td><span class="phase-badge phase-age">Qarilik</span></td>
+      </tr>
+      <tr>
+        <td class="dot">10</td>
+        <td class="stage-name">O'lim</td>
+        <td>Omon qolish</td>
+        <td>Reorganizatsiya / tugatish</td>
+        <td>Likvidatsiya</td>
+        <td><span class="phase-badge phase-age">Qarilik</span></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="footer">
+  Manba: Ichak Adizes — <em>"Managing Corporate Lifecycles"</em> &nbsp;|&nbsp;
+  Vizualizatsiya: Claude Code
+</div>
+
+</body>
+</html>
